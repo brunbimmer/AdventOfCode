@@ -34,6 +34,10 @@ namespace AdventOfCode
                 current = target;
             }
 
+            stopwatch.Stop();
+            output.WritePart(1, part1, trackTime ? stopwatch.Elapsed : null, "Original program distance");
+
+            stopwatch.Restart();
             // A repeated color travels a full cycle. Visiting color groups in reverse
             // order minimizes the distance lost to changes of color.
             current = Start;
@@ -49,7 +53,6 @@ namespace AdventOfCode
             }
 
             stopwatch.Stop();
-            output.WritePart(1, part1, trackTime ? stopwatch.Elapsed : null, "Original program distance");
             output.WritePart(2, part2, trackTime ? stopwatch.Elapsed : null, "Maximum reordered program distance");
         }
 

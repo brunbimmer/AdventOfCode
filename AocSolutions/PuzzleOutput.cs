@@ -28,8 +28,13 @@ namespace AdventOfCode
             string value = Convert.ToString(answer ?? throw new ArgumentNullException(nameof(answer)), CultureInfo.InvariantCulture);
             string label = string.IsNullOrEmpty(description) ? $"Part {part}" : $"Part {part} - {description}";
             Console.WriteLine(value.Contains('\n') || value.Contains('\r') ? $"{label}\n{value}" : $"{label}: {value}");
-            if (trackTime && elapsed.HasValue)
-                Console.WriteLine($"  Execution time {elapsed.Value.TotalMilliseconds.ToString("0.###", CultureInfo.InvariantCulture)} ms");
+            if (trackTime && elapsed is TimeSpan duration)
+            {
+                bool useMicroseconds = duration < TimeSpan.FromMilliseconds(1);
+                double time = useMicroseconds ? duration.TotalMicroseconds : duration.TotalMilliseconds;
+                string unit = useMicroseconds ? "us" : "ms";
+                Console.WriteLine($"  Execution time {time.ToString("0.###", CultureInfo.InvariantCulture)} {unit}");
+            }
         }
 
         public void WriteDiagnostic(string message)
