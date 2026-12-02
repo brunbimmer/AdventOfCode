@@ -51,7 +51,7 @@ namespace AdventOfCode
             long part1 = SolvePart1(tiles);
 
             _SW.Stop();
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Largest Area between two coordinates");
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Largest Rectangle with Red Corners");
 
 
             _SW.Restart();
@@ -59,7 +59,7 @@ namespace AdventOfCode
             long part2 = SolvePart2(tiles);
 
             _SW.Stop();
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Largest Filled Red/Green Inclusive Area");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Largest Red-Corner Rectangle Within Red or Green Tiles");
 
         }
 

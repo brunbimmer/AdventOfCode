@@ -104,7 +104,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, InspectionMetric, trackTime ? _SW.Elapsed : null, "Inspection Metric");
+            output.WritePart(1, InspectionMetric, trackTime ? _SW.Elapsed : null, "Monkey Business After 20 Rounds");
             
             monkeys = GetInitialMonkeyState();
             _SW.Restart();            
@@ -115,7 +115,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, InspectionMetric, trackTime ? _SW.Elapsed : null, "Inspection Metric");
+            output.WritePart(2, InspectionMetric, trackTime ? _SW.Elapsed : null, "Monkey Business After 10,000 Rounds");
 
 
         }     

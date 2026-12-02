@@ -64,7 +64,7 @@ namespace AdventOfCode
             _SW.Stop();
 
             output.WritePart(1, wrappingPaperArea, trackTime ? _SW.Elapsed : null, "Required wrapping paper");
-            output.WritePart(2, ribbonLength, trackTime ? _SW.Elapsed : null, "Total Ribben Length");
+            output.WritePart(2, ribbonLength, trackTime ? _SW.Elapsed : null, "Total Ribbon Length");
 
 
         }

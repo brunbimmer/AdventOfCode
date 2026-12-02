@@ -33,7 +33,7 @@ namespace AdventOfCode
             _SW.Restart();
             int first = ValueAfterLast(step, 2017);
             _SW.Stop();
-            output.WritePart(1, first, trackTime ? _SW.Elapsed : null, "Value after the final spinlock insertion");
+            output.WritePart(1, first, trackTime ? _SW.Elapsed : null, "Value After 2017 in the Spinlock");
             _SW.Restart();
             int second = ValueAfterZero(step, 50_000_000);
             _SW.Stop();

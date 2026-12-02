@@ -37,14 +37,14 @@ namespace AdventOfCode
             int validPasswords = Part1(entries);
             _SW.Stop();
 
-            output.WritePart(1, validPasswords, trackTime ? _SW.Elapsed : null, "Number of valid passwords");
+            output.WritePart(1, validPasswords, trackTime ? _SW.Elapsed : null, "Passwords Valid by Letter Count");
 
 
             _SW.Restart();
             validPasswords = Part2(entries);
             _SW.Stop();
 
-            output.WritePart(2, validPasswords, trackTime ? _SW.Elapsed : null, "Number of valid passwords");
+            output.WritePart(2, validPasswords, trackTime ? _SW.Elapsed : null, "Passwords Valid by Letter Position");
 
         }
 

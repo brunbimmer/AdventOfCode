@@ -51,7 +51,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, length, trackTime ? _SW.Elapsed : null, "Decompressed Length");
+            output.WritePart(1, length, trackTime ? _SW.Elapsed : null, "Length After One-Level Expansion");
 
             _SW.Restart();
 
@@ -59,7 +59,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, newLength, trackTime ? _SW.Elapsed : null, "New Decompressed Length");
+            output.WritePart(2, newLength, trackTime ? _SW.Elapsed : null, "Length After Recursive Expansion");
 
 
         }

@@ -55,7 +55,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, sumofIds, trackTime ? _SW.Elapsed : null, "Some of the IDs of possible games");
+            output.WritePart(1, sumofIds, trackTime ? _SW.Elapsed : null, "Sum of IDs for Possible Games");
 
             
             _SW.Restart();
@@ -64,7 +64,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, powerSetSum, trackTime ? _SW.Elapsed : null, "Power Set Sum");
+            output.WritePart(2, powerSetSum, trackTime ? _SW.Elapsed : null, "Sum of Minimum Cube-Set Powers");
 
 
 

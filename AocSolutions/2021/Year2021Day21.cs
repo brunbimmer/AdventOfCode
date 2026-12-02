@@ -58,7 +58,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, lowestScore, trackTime ? _SW.Elapsed : null, "Lowest Score");
+            output.WritePart(1, lowestScore, trackTime ? _SW.Elapsed : null, "Losing Score × Deterministic Rolls");
 
 
             _SW.Restart();
@@ -73,7 +73,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, maxWins, trackTime ? _SW.Elapsed : null, "Number of Universes in which the winning player won");
+            output.WritePart(2, maxWins, trackTime ? _SW.Elapsed : null, "Most Wins Across Quantum Universes");
 
 
 

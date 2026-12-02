@@ -71,7 +71,7 @@ namespace AdventOfCode
             _SW.Stop();
 
             output.WritePart(1, OuterPacket.VersionSum, trackTime ? _SW.Elapsed : null, "Sum of all the Version Numbers");
-            output.WritePart(2, OuterPacket.Value, trackTime ? _SW.Elapsed : null, "Final Value");
+            output.WritePart(2, OuterPacket.Value, trackTime ? _SW.Elapsed : null, "Value of the Outermost Packet");
 
 
 

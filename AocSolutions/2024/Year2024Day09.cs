@@ -53,7 +53,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "(Individual block compaction)");
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Checksum After Block Compaction");
 
             
             _SW.Restart();
@@ -62,7 +62,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "(Whole file defragmentation)");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Checksum After Whole-File Compaction");
 
 
         }

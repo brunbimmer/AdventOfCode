@@ -60,7 +60,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-             output.WritePart(1, answer1, trackTime ? _SW.Elapsed : null, "Number of Cubes on in the +/- 50 initialization perimeter boundary");
+             output.WritePart(1, answer1, trackTime ? _SW.Elapsed : null, "Cubes On Within the Initialization Region");
 
 
             _SW.Restart();
@@ -69,7 +69,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, answer2, trackTime ? _SW.Elapsed : null, "Number of Cubes on in entire surface area");
+            output.WritePart(2, answer2, trackTime ? _SW.Elapsed : null, "Cubes On After the Full Reboot");
 
 
 

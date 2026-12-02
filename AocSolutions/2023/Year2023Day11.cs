@@ -52,8 +52,8 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, totalSum, trackTime ? _SW.Elapsed : null, "Sum of Galaxy Pair Manhattan Distances");
-            output.WritePart(2, totalSum2, trackTime ? _SW.Elapsed : null, "Sum of Galaxy Pair Manhattan Distances");
+            output.WritePart(1, totalSum, trackTime ? _SW.Elapsed : null, "Galaxy Distance Sum After 2× Expansion");
+            output.WritePart(2, totalSum2, trackTime ? _SW.Elapsed : null, "Galaxy Distance Sum After 1,000,000× Expansion");
 ;
 
 

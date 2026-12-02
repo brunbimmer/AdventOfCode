@@ -22,6 +22,14 @@ namespace Common
         public int Magnitude() => Math.Abs(X) + Math.Abs(Y);
         public Coordinate2D Vector(Coordinate2D other) => new(other.X - X, other.Y - Y);
 
+        /// <summary>The smallest integer vector with the same direction.</summary>
+        public Coordinate2D PrimitiveDirection()
+        {
+            long divisor = Numerics.Gcd(Math.Abs((long)X), Math.Abs((long)Y));
+            if (divisor == 0) throw new ArgumentException("The zero vector has no direction.");
+            return new Coordinate2D((int)(X / divisor), (int)(Y / divisor));
+        }
+
 
         public (int, int) Difference(Coordinate2D other)
         {
@@ -113,6 +121,19 @@ namespace Common
         public static implicit operator Coordinate2DLong((long x, long y) a) => new(a.x, a.y);
 
         public static implicit operator (long x, long Y)(Coordinate2DLong a) => (a.X, a.Y);
+    }
+
+    public record Coordinate3DLong(long X, long Y, long Z)
+    {
+        public long ManhattanDistance(Coordinate3DLong other) =>
+            checked(Math.Abs(X - other.X) + Math.Abs(Y - other.Y) + Math.Abs(Z - other.Z));
+    }
+
+    public record Coordinate4D(int X, int Y, int Z, int W)
+    {
+        public long ManhattanDistance(Coordinate4D other) =>
+            Math.Abs((long)X - other.X) + Math.Abs((long)Y - other.Y) +
+            Math.Abs((long)Z - other.Z) + Math.Abs((long)W - other.W);
     }
 
     public record Coordinate3D(int X, int Y, int Z)

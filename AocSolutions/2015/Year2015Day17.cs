@@ -64,7 +64,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, minContainers, trackTime ? _SW.Elapsed : null, "Min # of Containers to fill 150L of Egg Nog");
+            output.WritePart(2, minContainers, trackTime ? _SW.Elapsed : null, "Combinations Using the Fewest Containers");
 
 
         }       

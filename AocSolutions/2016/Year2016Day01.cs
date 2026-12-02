@@ -68,8 +68,8 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, part1Distance, trackTime ? _SW.Elapsed : null, "Distance to Bunny HQ");
-            output.WritePart(2, part2Distance, trackTime ? _SW.Elapsed : null, "Action Distance to Bunny HQ");
+            output.WritePart(1, part1Distance, trackTime ? _SW.Elapsed : null, "Blocks to the Final Location");
+            output.WritePart(2, part2Distance, trackTime ? _SW.Elapsed : null, "Blocks to the First Revisited Location");
 
 
         }

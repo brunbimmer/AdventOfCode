@@ -65,7 +65,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, distance, trackTime ? _SW.Elapsed : null, "Maximum distance between any two scanners");
+            output.WritePart(2, distance, trackTime ? _SW.Elapsed : null, "Greatest Manhattan Distance Between Scanners");
             
 
 

@@ -48,7 +48,7 @@ namespace AdventOfCode
 
             _SW.Stop();            
 
-            output.WritePart(1, nextPassword, trackTime ? _SW.Elapsed : null, string.Format("The next password after [{0}]", currentPassword, nextPassword));
+            output.WritePart(1, nextPassword, trackTime ? _SW.Elapsed : null, "Next Valid Password");
 
 
             _SW.Restart();
@@ -59,7 +59,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, nextPassword, trackTime ? _SW.Elapsed : null, string.Format("The next password after [{0}]", currentPassword, nextPassword));
+            output.WritePart(2, nextPassword, trackTime ? _SW.Elapsed : null, "Second Valid Password After the Input");
 
             
 

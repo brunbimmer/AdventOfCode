@@ -50,7 +50,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, sum, trackTime ? _SW.Elapsed : null, "Sum of the priorities");
+            output.WritePart(1, sum, trackTime ? _SW.Elapsed : null, "Sum of Shared Compartment Priorities");
 
             _SW.Restart();
 
@@ -58,7 +58,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, sum, trackTime ? _SW.Elapsed : null, "Sum of the priorities");
+            output.WritePart(2, sum, trackTime ? _SW.Elapsed : null, "Sum of Elf Group Badge Priorities");
 
 
         }      

@@ -53,7 +53,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "");
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Future XY Intersections in the Test Area");
 
             
             _SW.Restart();
@@ -62,7 +62,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Sum of the Rock's Starting Coordinates");
 
         }
 

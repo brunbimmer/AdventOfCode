@@ -53,7 +53,7 @@ namespace AdventOfCode
             long result = SolvePartOne();
             _SW.Stop();
 
-            output.WritePart(1, result, trackTime ? _SW.Elapsed : null, "Sum of all Accepted parts");
+            output.WritePart(1, result, trackTime ? _SW.Elapsed : null, "Sum of Ratings for Accepted Parts");
 
 
             _SW.Restart();
@@ -62,7 +62,7 @@ namespace AdventOfCode
             result = SolvePartTwo();
             _SW.Stop();
 
-            output.WritePart(2, result, trackTime ? _SW.Elapsed : null, "Distinct combinations of ratings");
+            output.WritePart(2, result, trackTime ? _SW.Elapsed : null, "Count of Accepted Rating Combinations");
 
 
         }

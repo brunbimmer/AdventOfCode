@@ -47,14 +47,14 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, housesVisited, trackTime ? _SW.Elapsed : null, "Number of houses visited by Santa Prime");
+            output.WritePart(1, housesVisited, trackTime ? _SW.Elapsed : null, "Houses Visited by Santa");
 
 
             _SW.Restart();
 
             housesVisited = Part2(elfDirections);
 
-            output.WritePart(2, housesVisited, trackTime ? _SW.Elapsed : null, "Number of houses visited by twin Santa's");
+            output.WritePart(2, housesVisited, trackTime ? _SW.Elapsed : null, "Houses Visited by Santa and Robo-Santa");
 
 
 

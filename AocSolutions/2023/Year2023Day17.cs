@@ -51,7 +51,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, result, trackTime ? _SW.Elapsed : null, "Lowest Heat loss");
+            output.WritePart(1, result, trackTime ? _SW.Elapsed : null, "Minimum Heat Loss with the Crucible");
 
 
             _SW.Restart();
@@ -60,7 +60,7 @@ namespace AdventOfCode
             result = Solve(map, 4, 10);
             _SW.Stop();
 
-            output.WritePart(2, result, trackTime ? _SW.Elapsed : null, "Lowest Heat loss");
+            output.WritePart(2, result, trackTime ? _SW.Elapsed : null, "Minimum Heat Loss with the Ultra Crucible");
 
 
         }

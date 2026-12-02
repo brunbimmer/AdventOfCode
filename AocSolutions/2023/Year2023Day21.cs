@@ -1,156 +1,133 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
-using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+using System.Numerics;
 using AdventFileIO;
-using Common;
 
 namespace AdventOfCode
 {
     [AdventOfCode(Year = 2023, Day = 21)]
-    public class Year2023Day21: IAdventOfCode
+    public class Year2023Day21 : IAdventOfCode
     {
-        private int _Year;
-        private int _Day;
-        private string _OverrideFile;
-
-        public Stopwatch _SW { get; set; }
+        private static readonly (int Row, int Column)[] Directions = { (-1, 0), (1, 0), (0, -1), (0, 1) };
+        private readonly AdventOfCodeAttribute puzzle;
+        public Stopwatch _SW { get; set; } = new Stopwatch();
 
         public Year2023Day21()
         {
-            //Get Attributes
-            AdventOfCodeAttribute ca = (AdventOfCodeAttribute)Attribute.GetCustomAttribute(GetType(), typeof(AdventOfCodeAttribute));
-
-            _Year = ca.Year;
-            _Day = ca.Day;
-            _OverrideFile = ca.OverrideTestFile;
-
-            _SW = new Stopwatch();
+            puzzle = (AdventOfCodeAttribute)Attribute.GetCustomAttribute(GetType(), typeof(AdventOfCodeAttribute));
         }
 
         public void GetSolution(string path, bool trackTime = false, IPuzzleOutput output = null)
         {
             output ??= new ConsolePuzzleOutput(trackTime);
+            var files = FileIOHelper.getInstance();
+            string file = files.InitFileInput(puzzle.Year, puzzle.Day, puzzle.OverrideTestFile ?? path);
+            string[] lines = files.ReadDataAsLines(file);
 
-            //Build BasePath and retrieve input. 
- 
-            string file = FileIOHelper.getInstance().InitFileInput(_Year, _Day, _OverrideFile ?? path);
-
-            string[] lines = FileIOHelper.getInstance().ReadDataAsLines(file);
-
-            _SW.Start();
-
-            long part1 = SolvePart1(lines);
-
-            _SW.Stop();
-
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "");
-
-            
             _SW.Restart();
-
-            long part2 = SolvePart2(lines);
-
+            long part1 = CountReachable(lines, 64, repeat: false);
             _SW.Stop();
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Garden Plots in 64 Steps");
 
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "");
-
+            _SW.Restart();
+            long part2 = CountReachable(lines, 26_501_365, repeat: true);
+            _SW.Stop();
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Plots on the Repeating Map");
         }
 
-        private long SolvePart1(string[] lines)
+        private static long CountReachable(string[] lines, int steps, bool repeat)
         {
-            int gridSize = lines.Length;
-            var visited = BFS(lines);
-            int distanceToEdge = gridSize / 2;  // 65
-            
-            // Count squares with even parity and distance < 65
-            return visited.Values.Count(v => v < distanceToEdge && v % 2 == 0);
-        }
+            int height = lines.Length;
+            int width = lines[0].Length;
+            var start = FindStart(lines);
+            var visited = new HashSet<(int Row, int Column)> { start };
+            var frontier = new Queue<(int Row, int Column)>();
+            frontier.Enqueue(start);
 
-        private long SolvePart2(string[] lines)
-        {
-            int gridSize = lines.Length;
-            var visited = BFS(lines);
-            long distanceToEdge = gridSize / 2;  // 65
-            long n = (26501365 - distanceToEdge) / gridSize;  // 202300
-            
-            // Count all points by parity
-            long oddParityCount = visited.Values.Count(v => v % 2 == 1);
-            long evenParityCount = visited.Values.Count(v => v % 2 == 0);
-            
-            // Count corners (points farther than distance_to_edge with specific parity)
-            long oddCorners = visited.Values.Count(v => v > distanceToEdge && v % 2 == 1);
-            long evenCorners = visited.Values.Count(v => v > distanceToEdge && v % 2 == 0);
-            
-            // Number of each type of tile
-            long numOddTiles = (n + 1) * (n + 1);
-            long numEvenTiles = n * n;
-            
-            // Apply formula
-            long result = numOddTiles * oddParityCount
-                        + numEvenTiles * evenParityCount
-                        - (n + 1) * oddCorners
-                        + n * evenCorners;
-            
-            return result;
-        }
+            // Sampling at this interval preserves both the map alignment and the step parity.
+            int period = checked(height / (int)BigInteger.GreatestCommonDivisor(height, width) * width);
+            if (period % 2 != 0)
+                period = checked(period * 2);
+            int targetRemainder = steps % period;
+            long reachable = 0;
+            long previousCount = 0;
+            long previousDifference = 0;
+            long previousSecondDifference = 0;
+            int samples = 0;
+            int stableSecondDifferences = 0;
 
-        // BFS to find shortest distance from start to all reachable cells within the single grid
-        private Dictionary<(int, int), int> BFS(string[] lines)
-        {
-            int gridSize = lines.Length;
-            var visited = new Dictionary<(int, int), int>();
-            var queue = new Queue<((int, int), int)>();
-            
-            // Find starting position
-            (int, int) start = (0, 0);
-            for (int r = 0; r < gridSize; r++)
+            for (int step = 0; ; step++)
             {
-                for (int c = 0; c < lines[r].Length; c++)
+                int layerSize = frontier.Count;
+                if (layerSize == 0)
+                    return visited.Count == 1 ? 0 : reachable;
+
+                // A path of the right parity can use any spare pair of steps to go out and back.
+                if (step % 2 == steps % 2)
+                    reachable += layerSize;
+                if (step == steps)
+                    return reachable;
+
+                if (repeat && step % period == targetRemainder)
                 {
-                    if (lines[r][c] == 'S')
+                    long difference = reachable - previousCount;
+                    if (samples >= 2)
                     {
-                        start = (r, c);
-                        break;
+                        long secondDifference = difference - previousDifference;
+                        stableSecondDifferences = secondDifference == previousSecondDifference
+                            ? stableSecondDifferences + 1 : 1;
+                        // Wait for five exact samples whose second differences agree before extrapolating.
+                        if (stableSecondDifferences == 3)
+                        {
+                            long periodsLeft = (steps - step) / period;
+                            return checked(reachable + periodsLeft * difference
+                                + secondDifference * (periodsLeft * (periodsLeft + 1) / 2));
+                        }
+
+                        previousSecondDifference = secondDifference;
+                    }
+
+                    samples++;
+                    previousCount = reachable;
+                    previousDifference = difference;
+                }
+
+                for (int i = 0; i < layerSize; i++)
+                {
+                    var (row, column) = frontier.Dequeue();
+                    foreach (var (dr, dc) in Directions)
+                    {
+                        int nextRow = row + dr;
+                        int nextColumn = column + dc;
+                        if (!repeat && ((uint)nextRow >= (uint)height || (uint)nextColumn >= (uint)width))
+                            continue;
+
+                        int tileRow = repeat ? Wrap(nextRow, height) : nextRow;
+                        int tileColumn = repeat ? Wrap(nextColumn, width) : nextColumn;
+                        if (lines[tileRow][tileColumn] != '#' && visited.Add((nextRow, nextColumn)))
+                            frontier.Enqueue((nextRow, nextColumn));
                     }
                 }
             }
-            
-            queue.Enqueue((start, 0));
-            visited[start] = 0;
-            
-            int[][] directions = new[] { new[] { -1, 0 }, new[] { 1, 0 }, new[] { 0, -1 }, new[] { 0, 1 } };
-            
-            while (queue.Count > 0)
+        }
+
+        private static (int Row, int Column) FindStart(string[] lines)
+        {
+            for (int row = 0; row < lines.Length; row++)
             {
-                var ((r, c), distance) = queue.Dequeue();
-                
-                foreach (var dir in directions)
-                {
-                    int nr = r + dir[0];
-                    int nc = c + dir[1];
-                    
-                    if (nr < 0 || nr >= gridSize || nc < 0 || nc >= lines[nr].Length)
-                        continue;
-                    
-                    if (lines[nr][nc] == '#')
-                        continue;
-                    
-                    if (visited.ContainsKey((nr, nc)))
-                        continue;
-                    
-                    visited[(nr, nc)] = distance + 1;
-                    queue.Enqueue(((nr, nc), distance + 1));
-                }
+                int column = lines[row].IndexOf('S');
+                if (column >= 0)
+                    return (row, column);
             }
-            
-            return visited;
+
+            throw new InvalidOperationException("The map does not contain a starting plot.");
+        }
+
+        private static int Wrap(int coordinate, int size)
+        {
+            int remainder = coordinate % size;
+            return remainder < 0 ? remainder + size : remainder;
         }
     }
 }

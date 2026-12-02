@@ -50,14 +50,14 @@ namespace AdventOfCode
               .Select((pair, index) => CompareNodes(pair[0], pair[1]) < 0 ? index + 1 : 0)
               .Sum();
             _SW.Stop();
-            output.WritePart(1, numOrderedPairs, trackTime ? _SW.Elapsed : null, "Decoder Key");
+            output.WritePart(1, numOrderedPairs, trackTime ? _SW.Elapsed : null, "Sum of Correctly Ordered Pair Indices");
             _SW.Restart();
             var dividerPackets = ParseInputIntoJsonNodes("[[2]]\n[[6]]").ToList();
             var newPacketList = packets.Concat(dividerPackets).ToList();
             newPacketList.Sort(CompareNodes);
             int decoderKey = (newPacketList.IndexOf(dividerPackets[0]) + 1) * (newPacketList.IndexOf(dividerPackets[1]) + 1);
             _SW.Stop();
-            output.WritePart(2, decoderKey, trackTime ? _SW.Elapsed : null, "Decoder Key");
+            output.WritePart(2, decoderKey, trackTime ? _SW.Elapsed : null, "Product of Divider Packet Positions");
 
         }
 

@@ -48,7 +48,7 @@ namespace AdventOfCode
             int startOfPacket = FindStart(input, 4);            
 
             _SW.Stop();            
-            output.WritePart(1, startOfPacket, trackTime ? _SW.Elapsed : null, "Start of Packet Location");
+            output.WritePart(1, startOfPacket, trackTime ? _SW.Elapsed : null, "Characters Through the Packet Marker");
             
             _SW.Restart();
             
@@ -61,7 +61,7 @@ namespace AdventOfCode
             int startOfMessage = FindStart(input, 14);
             _SW.Stop();
 
-            output.WritePart(2, startOfMessage, trackTime ? _SW.Elapsed : null, "Start of Message Location");
+            output.WritePart(2, startOfMessage, trackTime ? _SW.Elapsed : null, "Characters Through the Message Marker");
             _SW.Restart();
 
             int startOfMessage2 = ScanAsSpan(input, 14);                        

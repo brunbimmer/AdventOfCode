@@ -52,8 +52,8 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, flashCountAt100, trackTime ? _SW.Elapsed : null, "Number of Flashes at Step 100");
-            output.WritePart(2, stepCount, trackTime ? _SW.Elapsed : null, "First Step Count when all Octopus are lit");
+            output.WritePart(1, flashCountAt100, trackTime ? _SW.Elapsed : null, "Total Flashes Through Step 100");
+            output.WritePart(2, stepCount, trackTime ? _SW.Elapsed : null, "First Step When All Octopuses Flash");
 
 
 

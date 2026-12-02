@@ -62,7 +62,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, sum, trackTime ? _SW.Elapsed : null, "The sum of all numbers in this JSON sequence with RED removed is");
+            output.WritePart(2, sum, trackTime ? _SW.Elapsed : null, "JSON Sum Excluding Objects with Red Values");
 
 
             

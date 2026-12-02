@@ -48,7 +48,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, checkSum, trackTime ? _SW.Elapsed : null, "Checksum Result");
+            output.WritePart(1, checkSum, trackTime ? _SW.Elapsed : null, "Checksum for 272 Bits");
 
             _SW.Restart();
 
@@ -56,7 +56,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, checkSumPart2, trackTime ? _SW.Elapsed : null, "Checksum Result");
+            output.WritePart(2, checkSumPart2, trackTime ? _SW.Elapsed : null, "Checksum for 35,651,584 Bits");
 
 
         }    

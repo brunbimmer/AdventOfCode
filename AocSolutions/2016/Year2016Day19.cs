@@ -48,7 +48,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, elfWithAllPresents, trackTime ? _SW.Elapsed : null, "Elf all the presents");
+            output.WritePart(1, elfWithAllPresents, trackTime ? _SW.Elapsed : null, "Winning Elf Taking from the Left");
 
             _SW.Restart();
 
@@ -56,7 +56,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, elfWithPresentsPart2, trackTime ? _SW.Elapsed : null, "Elf all the presents");
+            output.WritePart(2, elfWithPresentsPart2, trackTime ? _SW.Elapsed : null, "Winning Elf Taking from Across");
 
         }       
 

@@ -59,7 +59,7 @@ namespace AdventOfCode
            
             _SW.Stop();
 
-            output.WritePart(1, sandUnits.Count, trackTime ? _SW.Elapsed : null, "Number of Sand Units");
+            output.WritePart(1, sandUnits.Count, trackTime ? _SW.Elapsed : null, "Settled Sand Before First Abyss Drop");
 
             _SW.Restart();
 
@@ -69,7 +69,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, sandUnits2.Count, trackTime ? _SW.Elapsed : null, "Number of Sand Units");
+            output.WritePart(2, sandUnits2.Count, trackTime ? _SW.Elapsed : null, "Settled Sand with a Floor");
 
         }
         

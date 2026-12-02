@@ -51,8 +51,8 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Sum of Invalid IDs");
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Sum of Invalid IDs (Repeated Pattern)");
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Sum of IDs with a Pattern Repeated Twice");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Sum of IDs with Any Repeated Pattern");
 
             
         }

@@ -40,14 +40,14 @@ namespace AdventOfCode
             long sum = Part1(instructions);
             _SW.Stop();
 
-            output.WritePart(1, sum, trackTime ? _SW.Elapsed : null, "Sum of values left in memory");
+            output.WritePart(1, sum, trackTime ? _SW.Elapsed : null, "Memory Sum with Value Masking");
 
 
             _SW.Restart();
             BigInteger addressSum = Part2(instructions);
             _SW.Stop();
 
-            output.WritePart(2, addressSum, trackTime ? _SW.Elapsed : null, "Sum of values left in memory");
+            output.WritePart(2, addressSum, trackTime ? _SW.Elapsed : null, "Memory Sum with Address Masking");
 
         }
 

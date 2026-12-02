@@ -51,7 +51,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, stackTops, trackTime ? _SW.Elapsed : null, "Crates at top of each stack");
+            output.WritePart(1, stackTops, trackTime ? _SW.Elapsed : null, "Top Crates After One-at-a-Time Moves");
 
             _SW.Restart();
 
@@ -61,7 +61,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, stackTops, trackTime ? _SW.Elapsed : null, "Crates at top of each stack");
+            output.WritePart(2, stackTops, trackTime ? _SW.Elapsed : null, "Top Crates After Group Moves");
 
 
         }       

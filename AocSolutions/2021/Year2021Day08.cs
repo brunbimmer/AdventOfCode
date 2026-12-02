@@ -51,8 +51,8 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, totalDigits, trackTime ? _SW.Elapsed : null, "Sequence of Easy Decipherable Digits");
-            output.WritePart(2, sumSequences, trackTime ? _SW.Elapsed : null, "Sum of Output Values");
+            output.WritePart(1, totalDigits, trackTime ? _SW.Elapsed : null, "Count of Output Digits 1, 4, 7 and 8");
+            output.WritePart(2, sumSequences, trackTime ? _SW.Elapsed : null, "Sum of Decoded Output Values");
 
 
 

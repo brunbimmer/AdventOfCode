@@ -49,7 +49,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "");
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Empty Ground Tiles After 10 Rounds");
 
 
             _SW.Restart();
@@ -60,7 +60,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "First Round with No Elf Movement");
 
         }
 

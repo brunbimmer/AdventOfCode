@@ -56,7 +56,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, result, trackTime ? _SW.Elapsed : null, "Energized Light");
+            output.WritePart(1, result, trackTime ? _SW.Elapsed : null, "Energized Tiles from Top-Left Beam");
 
 
             _SW.Restart();
@@ -65,7 +65,7 @@ namespace AdventOfCode
             result = CountMaxEnergized(input);
             _SW.Stop();
 
-            output.WritePart(2, result, trackTime ? _SW.Elapsed : null, "Max Energized Light");
+            output.WritePart(2, result, trackTime ? _SW.Elapsed : null, "Most Energized Tiles from an Edge Start");
 
 
         }

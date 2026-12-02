@@ -51,7 +51,7 @@ namespace AdventOfCode
             long part1 = SolvePart1(machines);
 
             _SW.Stop();
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Total minimum button presses");
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Fewest Presses for Indicator Lights");
 
 
             _SW.Restart();
@@ -59,7 +59,7 @@ namespace AdventOfCode
             long part2 = SolvePart2(machines);
 
             _SW.Stop();
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Total minimum button presses for joltage configuration");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Fewest Presses for Joltage Targets");
 
         }
 

@@ -31,6 +31,12 @@ namespace Common
                             break;
                         }
                         int value = int.TryParse(parts[1], out int val) ? val : registers[parts[1]];
+                        if (TryMultiplyLoop(registers, instructions, instructionPointer, parts[1], parts[2], value))
+                        {
+                            instructionPointer += 6;
+                            break;
+                        }
+
                         registers[parts[2]] = value;
                         instructionPointer++;
                         break;
@@ -98,6 +104,44 @@ namespace Common
             }
            
            return registers;
+        }
+
+        private static bool TryMultiplyLoop(Dictionary<string, int> registers, List<string> instructions,
+            int start, string source, string innerCounter, int multiplicand)
+        {
+            if (multiplicand <= 0 || start > instructions.Count - 6)
+                return false;
+
+            // Match the live instructions because tgl can create or break this loop.
+            string[] increment = instructions[start + 1].Split(' ');
+            string[] outerDecrement = instructions[start + 4].Split(' ');
+            if (increment.Length != 2 || increment[0] != "inc" ||
+                outerDecrement.Length != 2 || outerDecrement[0] != "dec")
+                return false;
+
+            string accumulator = increment[1];
+            string outerCounter = outerDecrement[1];
+            if (instructions[start + 2] != $"dec {innerCounter}" ||
+                instructions[start + 3] != $"jnz {innerCounter} -2" ||
+                instructions[start + 5] != $"jnz {outerCounter} -5" ||
+                int.TryParse(outerCounter, out _))
+                return false;
+
+            var comparer = registers.Comparer;
+            if (comparer.Equals(accumulator, innerCounter) || comparer.Equals(accumulator, outerCounter) ||
+                comparer.Equals(innerCounter, outerCounter) || comparer.Equals(source, accumulator) ||
+                comparer.Equals(source, innerCounter) || comparer.Equals(source, outerCounter))
+                return false;
+
+            if (!registers.TryGetValue(accumulator, out int total) ||
+                !registers.TryGetValue(outerCounter, out int multiplier) || multiplier <= 0)
+                return false;
+
+            // Each outer iteration adds the same positive count and leaves the inner counter at zero.
+            registers[accumulator] = unchecked(total + multiplicand * multiplier);
+            registers[innerCounter] = 0;
+            registers[outerCounter] = 0;
+            return true;
         }
     }
 

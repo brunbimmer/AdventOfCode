@@ -47,14 +47,14 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, numNiceStrings, trackTime ? _SW.Elapsed : null, "The number of nice strings in the sequence input are");
+            output.WritePart(1, numNiceStrings, trackTime ? _SW.Elapsed : null, "Nice Strings Under Original Rules");
 
 
             _SW.Restart();
 
             numNiceStrings = Part2(lines);
 
-            output.WritePart(2, numNiceStrings, trackTime ? _SW.Elapsed : null, "The number of nice strings in the sequence input are");
+            output.WritePart(2, numNiceStrings, trackTime ? _SW.Elapsed : null, "Nice Strings Under Revised Rules");
 
 
 

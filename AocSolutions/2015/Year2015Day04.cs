@@ -48,14 +48,14 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, lowestNumber, trackTime ? _SW.Elapsed : null, string.Format("Lowest Possible Number for Key [{0}] to produce MD5 has with five leading zero's", md5Secret, lowestNumber));
+            output.WritePart(1, lowestNumber, trackTime ? _SW.Elapsed : null, "Lowest Number for 5 Leading MD5 Zeroes");
 
 
             _SW.Restart();
 
             lowestNumber = Part2(md5Secret);
 
-            output.WritePart(2, lowestNumber, trackTime ? _SW.Elapsed : null, string.Format("Lowest Possible Number for Key [{0}] to produce MD5 has with six leading zero's", md5Secret, lowestNumber));
+            output.WritePart(2, lowestNumber, trackTime ? _SW.Elapsed : null, "Lowest Number for 6 Leading MD5 Zeroes");
 
 
 

@@ -64,7 +64,7 @@ namespace AdventOfCode
             long part1 = SolvePart1(boxes, edges);
 
             _SW.Stop();
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "");
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Product of Top Three Circuit Sizes After 1,000 Pairs");
 
 
             _SW.Restart();
@@ -73,7 +73,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Product of Final Connection X Coordinates");
 
         }
 

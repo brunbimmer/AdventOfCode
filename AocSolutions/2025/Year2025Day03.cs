@@ -51,7 +51,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, totalJoltage, trackTime ? _SW.Elapsed : null, "Total Joltage");
+            output.WritePart(1, totalJoltage, trackTime ? _SW.Elapsed : null, "Total Joltage Using 2 Batteries per Bank");
 
 
             _SW.Restart();
@@ -60,7 +60,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, totalJoltage2, trackTime ? _SW.Elapsed : null, "Total Joltage");
+            output.WritePart(2, totalJoltage2, trackTime ? _SW.Elapsed : null, "Total Joltage Using 12 Batteries per Bank");
 
 
 

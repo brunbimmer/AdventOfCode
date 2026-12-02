@@ -51,7 +51,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, countUp - countDown, trackTime ? _SW.Elapsed : null, "What floor is Santa on");
+            output.WritePart(1, countUp - countDown, trackTime ? _SW.Elapsed : null, "Santa's Final Floor");
 
             //Part 2
             _SW.Restart();
@@ -72,7 +72,7 @@ namespace AdventOfCode
             }
             _SW.Stop();
 
-            output.WritePart(2, pos, trackTime ? _SW.Elapsed : null, "Position of character when Santa enters basement");
+            output.WritePart(2, pos, trackTime ? _SW.Elapsed : null, "Position of First Basement Entry");
 
 
         }

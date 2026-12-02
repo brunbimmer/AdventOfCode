@@ -50,7 +50,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "");
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Fewest Steps to (31, 39)");
 
             _SW.Restart();
 
@@ -58,7 +58,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Locations Within 50 Steps");
         }
 
         /// <summary>

@@ -65,7 +65,7 @@ namespace AdventOfCode
 
 
 
-            output.WritePart(1, sumOfUnmarkedNumbers * lastNumberCalled, trackTime ? _SW.Elapsed : null, string.Format("Sum of Unmarked Cards in Winner Board ({0}) * Last Number Called ({1})", sumOfUnmarkedNumbers, lastNumberCalled, sumOfUnmarkedNumbers * lastNumberCalled));
+            output.WritePart(1, sumOfUnmarkedNumbers * lastNumberCalled, trackTime ? _SW.Elapsed : null, "First Winning Bingo Board Score");
 
 
             _SW.Restart();
@@ -76,7 +76,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, sumOfUnmarkedNumbers * lastNumberCalled, trackTime ? _SW.Elapsed : null, string.Format("Sum of Unmarked Cards in Last Winning Board ({0}) * Last Number Called ({1})", sumOfUnmarkedNumbers, lastNumberCalled, sumOfUnmarkedNumbers * lastNumberCalled));
+            output.WritePart(2, sumOfUnmarkedNumbers * lastNumberCalled, trackTime ? _SW.Elapsed : null, "Last Winning Bingo Board Score");
 
 
 

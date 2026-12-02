@@ -55,7 +55,7 @@ namespace AdventOfCode
             int part1 = FindMinSteps(itemFloors);
             
             _SW.Stop();
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "");
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Fewest Moves to the Fourth Floor");
 
             _SW.Restart();
 
@@ -70,7 +70,7 @@ namespace AdventOfCode
             int part2 = FindMinSteps(itemFloorsPart2);
             
             _SW.Stop();
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Fewest Moves with Two Extra Pairs");
         }
 
         private int[] ParseInput(string[] lines)

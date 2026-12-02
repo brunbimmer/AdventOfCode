@@ -96,7 +96,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, totalP1Score, trackTime ? _SW.Elapsed : null, "Total Score");
+            output.WritePart(1, totalP1Score, trackTime ? _SW.Elapsed : null, "Sum of Blueprint Quality Levels");
 
             _SW.Restart();
 
@@ -111,7 +111,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, totalP2Score, trackTime ? _SW.Elapsed : null, "Three Blueprint Multiplier");
+            output.WritePart(2, totalP2Score, trackTime ? _SW.Elapsed : null, "Product of Geodes for First Three Blueprints");
 
 
         }     

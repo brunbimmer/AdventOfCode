@@ -51,7 +51,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, paths, trackTime ? _SW.Elapsed : null, "Number of Paths through cave system Part 1");
+            output.WritePart(1, paths, trackTime ? _SW.Elapsed : null, "Paths Without Small Cave Revisits");
 
 
             _SW.Restart();
@@ -60,7 +60,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, pathsPart2, trackTime ? _SW.Elapsed : null, "Number of Paths through cave system Part 2");
+            output.WritePart(2, pathsPart2, trackTime ? _SW.Elapsed : null, "Paths Allowing One Small Cave Revisit");
 
 
 

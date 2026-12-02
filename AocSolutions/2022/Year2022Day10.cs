@@ -8,6 +8,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using AdventFileIO;
 using Common;
+using CommonAlgorithms;
 using static AdventOfCode.Year2015Day16;
 
 namespace AdventOfCode
@@ -91,7 +92,13 @@ namespace AdventOfCode
 
 
 
-            output.WritePart(2, buffer.ToString());
+            _SW.Restart();
+            string image = buffer.ToString();
+            string[] rows = image.TrimEnd('\r', '\n').Replace("\r", "").Split('\n');
+            bool decoded = PixelFont.AdventOfCode.TryDecode(rows, out string code);
+            _SW.Stop();
+            output.WritePart(2, decoded ? code : image, trackTime ? _SW.Elapsed : null, decoded ? "CRT Display Code" : "CRT Pixel Grid");
+            if (decoded) output.WriteDiagnostic(image);
         }     
         
         private void DoCycleOperation()

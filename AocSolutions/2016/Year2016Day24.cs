@@ -49,7 +49,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, shortestPath, trackTime ? _SW.Elapsed : null, "Shortest Path");
+            output.WritePart(1, shortestPath, trackTime ? _SW.Elapsed : null, "Fewest Steps to Visit Every Location");
 
             _SW.Restart();
 
@@ -57,7 +57,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, shortestPathReturn, trackTime ? _SW.Elapsed : null, "Shortest Path (Return to 0)");
+            output.WritePart(2, shortestPathReturn, trackTime ? _SW.Elapsed : null, "Fewest Steps to Visit All and Return");
 
 
         }

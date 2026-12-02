@@ -78,8 +78,8 @@ Record the answers from Advent of Code in `answers.json` to check correctness.
 
 Use `--verbose` with either a single puzzle or a batch to show diagnostics. For puzzles
 with multiple implementations, the table uses the first calculation and verbose output
-includes alternate calculations. For 2021 day 7, the average-position calculation supplies
-part 2 and the center-of-mass calculation appears in verbose output.
+includes alternate calculations. For 2021 day 7, part 2 uses the cheaper of the two
+integer positions bracketing the mean and shows both costs in verbose output.
 
 Each puzzle uses the existing input-loading behavior, including `daily.txt`, cached
 inputs, downloads for missing inputs, and any puzzle-specific input overrides. Runtime

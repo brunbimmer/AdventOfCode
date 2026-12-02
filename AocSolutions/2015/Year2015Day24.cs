@@ -48,7 +48,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, answer, trackTime ? _SW.Elapsed : null, "Minimum Viable QE with 3 groups");
+            output.WritePart(1, answer, trackTime ? _SW.Elapsed : null, "Minimum Entanglement in a Smallest Group (3-Way)");
 
             _SW.Restart();
 
@@ -56,7 +56,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, answer2, trackTime ? _SW.Elapsed : null, "Minimum Viable QE with 4 groups");
+            output.WritePart(2, answer2, trackTime ? _SW.Elapsed : null, "Minimum Entanglement in a Smallest Group (4-Way)");
 
 
         }

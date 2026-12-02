@@ -60,7 +60,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, total, trackTime ? _SW.Elapsed : null, "");
+            output.WritePart(1, total, trackTime ? _SW.Elapsed : null, "Sum of Small Directory Sizes");
 
             _SW.Restart();
 
@@ -70,7 +70,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, smallest, trackTime ? _SW.Elapsed : null, "");
+            output.WritePart(2, smallest, trackTime ? _SW.Elapsed : null, "Smallest Directory That Frees Enough Space");
         }       
 
         private List<Folder> ParseFileSystem(string[] input)

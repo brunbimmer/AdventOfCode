@@ -8,6 +8,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using AdventFileIO;
 using Common;
+using CommonAlgorithms;
 
 namespace AdventOfCode
 {
@@ -40,7 +41,7 @@ namespace AdventOfCode
 
             string[] lines = FileIOHelper.getInstance().ReadDataAsLines(file);
 
-            _SW.Start();                       
+            _SW.Restart();
 
             List<(int, int)> graphMap;
             List<string> instructions;
@@ -56,10 +57,12 @@ namespace AdventOfCode
 
             List<(int, int)> graphMapFinal = TransformGraphMap(graphMap, instructions, instructions.Count);
             string code = BuildCode(graphMapFinal.OrderBy(x => x.Item2).ToList());
-            
+            string[] rows = code.Replace('X', '#').TrimEnd('\r', '\n').Replace("\r", "").Split('\n');
+            bool decoded = PixelFont.AdventOfCode.TryDecode(rows, out string letters);
             _SW.Stop();
 
-             output.WritePart(2, code, trackTime ? _SW.Elapsed : null, "The code");
+            output.WritePart(2, decoded ? letters : code, trackTime ? _SW.Elapsed : null, decoded ? "Folded Paper Code" : "Folded Paper Dot Pattern");
+            if (decoded) output.WriteDiagnostic(code);
 
 
 

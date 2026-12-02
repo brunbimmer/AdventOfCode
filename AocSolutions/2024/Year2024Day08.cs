@@ -56,7 +56,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "(Antinodes from harmonic resonance)");
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Unique Antinodes at Twice the Distance");
 
             
             _SW.Restart();
@@ -65,7 +65,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "(Antinodes along full collinear paths)");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Unique Antinodes with Resonance");
 
 
 

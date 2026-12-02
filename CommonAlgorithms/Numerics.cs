@@ -8,6 +8,23 @@ namespace Common
 {
     public static class Numerics
     {
+        public static System.Numerics.BigInteger Lcm(System.Numerics.BigInteger a, System.Numerics.BigInteger b) =>
+            a.IsZero || b.IsZero ? System.Numerics.BigInteger.Zero :
+            System.Numerics.BigInteger.Abs(a / System.Numerics.BigInteger.GreatestCommonDivisor(a, b) * b);
+
+        public static long SumDivisors(long value)
+        {
+            if (value < 1) throw new ArgumentOutOfRangeException(nameof(value));
+            long sum = 0;
+            for (long divisor = 1; divisor <= value / divisor; divisor++)
+            {
+                if (value % divisor != 0) continue;
+                sum = checked(sum + divisor);
+                long partner = value / divisor;
+                if (partner != divisor) sum = checked(sum + partner);
+            }
+            return sum;
+        }
         /// <summary>
         /// Compute the Greatest Common Divisor of <paramref name="a"/> and <paramref name="b"/>
         /// </summary>

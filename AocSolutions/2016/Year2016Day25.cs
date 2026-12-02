@@ -57,7 +57,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, lowestPositiveInteger, trackTime ? _SW.Elapsed : null, "Lowest Positive Integer for Clock Signal");
+            output.WritePart(1, lowestPositiveInteger, trackTime ? _SW.Elapsed : null, "Smallest Initial A for the Clock Signal");
 
             _SW.Restart();
 

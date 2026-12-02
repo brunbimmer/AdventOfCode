@@ -1,13 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using AdventFileIO;
-using Common;
 
 namespace AdventOfCode
 {
@@ -45,81 +39,39 @@ namespace AdventOfCode
 
             int[] crabPositions = Array.ConvertAll(input.Split(','), s => int.Parse(s));
 
-            int median = GetMedian(crabPositions);
-            int average = GetAverage(crabPositions);
-            int centerOfMass = GetCenterOfMass(crabPositions);
-            double fuelCost = 0;
-
-            _SW.Start();            
-
-            fuelCost = GetFuelCost(median, crabPositions, true); 
-            
+            _SW.Restart();
+            Array.Sort(crabPositions);
+            int median = crabPositions[crabPositions.Length / 2];
+            long linearCost = GetFuelCost(median, crabPositions, linear: true);
             _SW.Stop();
 
-            output.WritePart(1, fuelCost, trackTime ? _SW.Elapsed : null, "Fuel Cost");
-            output.WriteDiagnostic(string.Format("Fuel Cost - Part 1 (Median: {0}): {1}", centerOfMass, fuelCost));
-            output.WriteDiagnostic(string.Format("   Execution Time: {0}", StopwatchUtil.getInstance().GetTimestamp(_SW)));
+            output.WritePart(1, linearCost, trackTime ? _SW.Elapsed : null, "Minimum Linear Fuel Cost");
+            output.WriteDiagnostic($"Fuel cost at median position {median}: {linearCost}");
 
             _SW.Restart();
-
-            fuelCost = GetFuelCost(average, crabPositions, false);
-
-            output.WritePart(2, fuelCost, description: "Fuel Cost using average position");
-            output.WriteDiagnostic(string.Format("Fuel Cost - Part 2 (Average: {0}): {1}", average, fuelCost));
-
-            fuelCost = GetFuelCost(centerOfMass, crabPositions, false);
-
-            output.WriteDiagnostic(string.Format("Fuel Cost - Part 2 (Center of Mass: {0}): {1}", centerOfMass, fuelCost));
-            
+            long total = crabPositions.Sum(position => (long)position);
+            int mean = (int)Math.DivRem(total, crabPositions.Length, out long remainder);
+            int floor = mean - (remainder < 0 ? 1 : 0);
+            int ceiling = mean + (remainder > 0 ? 1 : 0);
+            long floorCost = GetFuelCost(floor, crabPositions, linear: false);
+            long ceilingCost = GetFuelCost(ceiling, crabPositions, linear: false);
             _SW.Stop();
 
-            output.WriteDiagnostic(string.Format("   Execution Time: {0}", StopwatchUtil.getInstance().GetTimestamp(_SW)));
-            output.WriteDiagnostic("");
-            output.WriteDiagnostic("I am showing two possible fuel cost answers to the Part 2. One using average and another using center of mass.");
-            output.WriteDiagnostic("One of these options will result in the lower fuel cost. I am displaying both for comparision purposes.");
+            output.WritePart(2, Math.Min(floorCost, ceilingCost), trackTime ? _SW.Elapsed : null, "Minimum Increasing Fuel Cost");
+            output.WriteDiagnostic($"Increasing fuel cost at floor of the mean ({floor}): {floorCost}");
+            output.WriteDiagnostic($"Increasing fuel cost at ceiling of the mean ({ceiling}): {ceilingCost}");
+        }
 
-
-        }        
-
-        private   int GetMedian(int[] crabs)
+        private static long GetFuelCost(int position, int[] crabs, bool linear)
         {
-            int numberCount = crabs.Count();
-            int halfIndex = crabs.Count()/2;
-            var sortedNumbers = crabs.OrderBy(n=>n);
-            double median;
-            if ((numberCount % 2) == 0)
+            long fuelCost = 0;
+            foreach (int crab in crabs)
             {
-                median = ((sortedNumbers.ElementAt(halfIndex) +
-                           sortedNumbers.ElementAt(halfIndex - 1))/ 2);
-            } else {
-                median = sortedNumbers.ElementAt(halfIndex);
-            }
-            return Convert.ToInt32(median);
-        }
-
-        private   int GetAverage(int[] crabs)
-        {
-            return Convert.ToInt32(Math.Round(crabs.Average()));
-        }
-
-        private   int GetCenterOfMass(int[] crabs)
-        {
-            var massPoints = crabs.Distinct().ToDictionary(x => x, x => crabs.Count(y => y == x));
-
-            int centerOfMass = massPoints.Sum(x => x.Key * x.Value) / massPoints.Sum(x => x.Value);
-
-            return centerOfMass;
-        }
-
-        private   double GetFuelCost(int position, int[] crabs, bool linearFuelConsumption)
-        {
-            double fuelCost = 0;
-            for (int i = 0; i < crabs.Length; i++)
-            {
-                if (linearFuelConsumption)
-                    fuelCost = fuelCost + Math.Abs(crabs[i] - position);
+                long distance = Math.Abs((long)crab - position);
+                if (linear)
+                    fuelCost += distance;
                 else
-                    fuelCost = fuelCost + Convert.ToDouble(Enumerable.Range(1, Math.Abs(crabs[i] - position)).Sum());
+                    fuelCost += distance % 2 == 0 ? (distance / 2) * (distance + 1) : distance * ((distance + 1) / 2);
             }
 
             return fuelCost;

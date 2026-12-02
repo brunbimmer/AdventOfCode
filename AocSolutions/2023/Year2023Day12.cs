@@ -50,7 +50,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, sum, trackTime ? _SW.Elapsed : null, "Total number of arrangements");
+            output.WritePart(1, sum, trackTime ? _SW.Elapsed : null, "Total Spring Arrangements");
 
 
             _SW.Restart();
@@ -59,7 +59,7 @@ namespace AdventOfCode
             sum = Solve(input, 5);
             _SW.Stop();
 
-            output.WritePart(2, sum, trackTime ? _SW.Elapsed : null, "Total number of arrangements");
+            output.WritePart(2, sum, trackTime ? _SW.Elapsed : null, "Total Unfolded Spring Arrangements");
 
 
         }

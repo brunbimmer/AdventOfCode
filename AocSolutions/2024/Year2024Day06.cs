@@ -58,7 +58,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Number of different positions for obstructions");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Obstruction Positions That Cause a Loop");
 
 
 

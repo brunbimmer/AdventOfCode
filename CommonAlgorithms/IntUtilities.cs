@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.RegularExpressions;
 
 namespace Common
 {
@@ -41,6 +42,15 @@ namespace Common
 
     public static class IntUtilities
     {
+        public static int[] ExtractIntegers(string text)
+        {
+            return Regex.Matches(text, @"-?\d+").Select(match => int.Parse(match.Value)).ToArray();
+        }
+
+        public static long[] ExtractLongs(string text)
+        {
+            return Regex.Matches(text, @"-?\d+").Select(match => long.Parse(match.Value)).ToArray();
+        }
 
         public static int[,] TrimArray(this int[,] originalArray, int rowToRemove, int columnToRemove)
         {

@@ -1,298 +1,118 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
-using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using AdventFileIO;
-using Common;
-using LINQPad.Extensibility.DataContext;
-using Microsoft.Extensions.Primitives;
-using MoreLinq;
-using MoreLinq.Extensions;
 
 namespace AdventOfCode
 {
-
     [AdventOfCode(Year = 2023, Day = 5)]
-    public class Year2023Day05: IAdventOfCode
+    public class Year2023Day05 : IAdventOfCode
     {
-        private int _Year;
-        private int _Day;
-        private string _OverrideFile;
+        private readonly AdventOfCodeAttribute puzzle;
+        public Stopwatch _SW { get; set; } = new Stopwatch();
 
-        public Stopwatch _SW { get; set; }
+        // Ranges include Start and exclude End, so a length of n covers exactly n values.
+        private readonly record struct SeedRange(long Start, long End);
+        private readonly record struct Mapping(SeedRange Source, long Destination);
+        private static readonly string[] MapOrder =
+        {
+            "seed-to-soil", "soil-to-fertilizer", "fertilizer-to-water", "water-to-light",
+            "light-to-temperature", "temperature-to-humidity", "humidity-to-location"
+        };
 
         public Year2023Day05()
         {
-            //Get Attributes
-            AdventOfCodeAttribute ca = (AdventOfCodeAttribute)Attribute.GetCustomAttribute(GetType(), typeof(AdventOfCodeAttribute));
-
-            _Year = ca.Year;
-            _Day = ca.Day;
-            _OverrideFile = ca.OverrideTestFile;
-
-            _SW = new Stopwatch();
+            puzzle = (AdventOfCodeAttribute)Attribute.GetCustomAttribute(GetType(), typeof(AdventOfCodeAttribute));
         }
-
-        private long[] seeds;
-
-        private List<long[]> seedToSoil = new List<long[]>();
-        private List<long[]> soilToFert = new List<long[]>();
-        private List<long[]> fertToWater = new List<long[]>();
-        private List<long[]> waterToLight = new List<long[]>();
-        private List<long[]> lightToTemp = new List<long[]>();
-        private List<long[]> tempToHumidity = new List<long[]>();
-        private List<long[]> humidityToLocation = new List<long[]>();
 
         public void GetSolution(string path, bool trackTime = false, IPuzzleOutput output = null)
         {
             output ??= new ConsolePuzzleOutput(trackTime);
+            var files = FileIOHelper.getInstance();
+            string file = files.InitFileInput(puzzle.Year, puzzle.Day, puzzle.OverrideTestFile ?? path);
+            var (seeds, maps) = ParseInput(files.ReadDataAsLines(file));
 
-            //Build BasePath and retrieve input. 
- 
-            string file = FileIOHelper.getInstance().InitFileInput(_Year, _Day, _OverrideFile ?? path);
-
-            string[] input = FileIOHelper.getInstance().ReadDataAsLines(file);
-
-            ParseInput(input);
-           
-            _SW.Start();
-
-            long lowestLocationNumber = FindLowestLocationForSeedMap(seeds);
-
-            output.WritePart(1, lowestLocationNumber, trackTime ? _SW.Elapsed : null, "Lowest Location");
-
-
-
+            _SW.Restart();
+            long part1 = FindLowestLocation(seeds.Select(seed => new SeedRange(seed, checked(seed + 1))), maps);
             _SW.Stop();
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Lowest Location");
 
-
-            _SW.Reset();
-            _SW.Start();
-
-            //long lowestPart2 = FindLowestLocationForSeedMapPart2(seeds);
-
+            _SW.Restart();
+            var seedRanges = seeds.Chunk(2)
+                .Where(pair => pair[1] > 0)
+                .Select(pair => new SeedRange(pair[0], checked(pair[0] + pair[1])));
+            long part2 = FindLowestLocation(seedRanges, maps);
             _SW.Stop();
-
-            //Console.WriteLine($"  Part 2: Lowest Location: {lowestPart2}");
-
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Lowest Location from Seed Ranges");
         }
 
-
-
-        private void ParseInput(string[] lines)
+        private static (long[] Seeds, Mapping[][] Maps) ParseInput(string[] lines)
         {
-            bool _seedToSoil = false;
-            bool _soilToFert = false;
-            bool _fertToWater = false;
-            bool _waterToLight = false;
-            bool _lightToTemp = false;
-            bool _tempToHumidity = false;
-            bool _humidityToLocation = false;
-
-            foreach (string line in lines)
+            const string mapSuffix = " map:";
+            long[] seeds = ParseNumbers(lines[0][(lines[0].IndexOf(':') + 1)..]);
+            var maps = new Dictionary<string, List<Mapping>>();
+            List<Mapping> current = null;
+            foreach (string rawLine in lines.Skip(1))
             {
-                if (line.StartsWith("seeds:"))
+                string line = rawLine.Trim();
+                if (line.Length == 0)
+                    continue;
+
+                if (line.EndsWith(mapSuffix, StringComparison.Ordinal))
                 {
-                    seeds = Array.ConvertAll(line.Split("seeds:")[1].Trim().Split(' '), long.Parse);
+                    current = new List<Mapping>();
+                    maps.Add(line[..^mapSuffix.Length], current);
                 }
-                else if (string.IsNullOrWhiteSpace(line))
+                else
                 {
-                    _seedToSoil = false;
-                    _soilToFert = false;
-                    _fertToWater = false;
-                    _waterToLight = false;
-                    _lightToTemp = false;
-                    _tempToHumidity = false;
-                    _humidityToLocation = false;
-                }
-                else if (line.StartsWith("seed-to-soil") || _seedToSoil)
-                {
-                    if (_seedToSoil == false)
-                    {
-                        _seedToSoil = true;
-                        continue;
-                    }
-                    else
-                    {
-                        seedToSoil.Add(Array.ConvertAll(line.Split(' '), long.Parse));
-                    }
-                }
-                else if (line.StartsWith("soil-to-fertilizer") || _soilToFert)
-                {
-                    if (_soilToFert == false)
-                    {
-                        _soilToFert = true;
-                        continue;
-                    }
-                    else
-                    {
-                        soilToFert.Add(Array.ConvertAll(line.Split(' '), long.Parse));
-                    }
-                }
-                else if (line.StartsWith("fertilizer-to-water") || _fertToWater)
-                {
-                    if (_fertToWater == false)
-                    {
-                        _fertToWater = true;
-                        continue;
-                    }
-                    else
-                    {
-                        fertToWater.Add(Array.ConvertAll(line.Split(' '), long.Parse));
-                    }
-                }
-                else if (line.StartsWith("water-to-light") || _waterToLight)
-                {
-                    if (_waterToLight == false)
-                    {
-                        _waterToLight = true;
-                        continue;
-                    }
-                    else
-                    {
-                        waterToLight.Add(Array.ConvertAll(line.Split(' '), long.Parse));
-                    }
-                }
-                else if (line.StartsWith("light-to-temperature") || _lightToTemp)
-                {
-                    if (_lightToTemp == false)
-                    {
-                        _lightToTemp = true;
-                        continue;
-                    }
-                    else
-                    {
-                        lightToTemp.Add(Array.ConvertAll(line.Split(' '), long.Parse));
-                    }
-                }
-                else if (line.StartsWith("temperature-to-humidity") || _tempToHumidity)
-                {
-                    if (_tempToHumidity == false)
-                    {
-                        _tempToHumidity = true;
-                        continue;
-                    }
-                    else
-                    {
-                        tempToHumidity.Add(Array.ConvertAll(line.Split(' '), long.Parse));
-                    }
-                }
-                else if (line.StartsWith("humidity-to-location") || _humidityToLocation)
-                {
-                    if (_humidityToLocation == false)
-                    {
-                        _humidityToLocation = true;
-                        continue;
-                    }
-                    else
-                    {
-                        humidityToLocation.Add(Array.ConvertAll(line.Split(' '), long.Parse));
-                    }
+                    long[] values = ParseNumbers(line);
+                    if (values[2] > 0)
+                        current.Add(new Mapping(new SeedRange(values[1], checked(values[1] + values[2])), values[0]));
                 }
             }
+
+            return (seeds, MapOrder.Select(name => maps[name].OrderBy(mapping => mapping.Source.Start).ToArray()).ToArray());
         }
 
-        private long FindLowestLocationForSeedMap(long[] seedMap)
-        {
-            long? lowestLocation = null;
+        private static long[] ParseNumbers(string line) =>
+            Array.ConvertAll(line.Split((char[])null, StringSplitOptions.RemoveEmptyEntries), long.Parse);
 
-            foreach (long seed in seedMap)
+        private static long FindLowestLocation(IEnumerable<SeedRange> ranges, Mapping[][] maps)
+        {
+            foreach (Mapping[] map in maps)
+                ranges = ApplyMap(ranges, map);
+            return ranges.Min(range => range.Start);
+        }
+
+        private static IEnumerable<SeedRange> ApplyMap(IEnumerable<SeedRange> ranges, Mapping[] map)
+        {
+            foreach (SeedRange range in ranges)
             {
-                long location = FindLocation(seed);
+                long cursor = range.Start;
+                foreach (Mapping mapping in map)
+                {
+                    if (mapping.Source.End <= cursor)
+                        continue;
+                    if (mapping.Source.Start >= range.End)
+                        break;
 
-                if (lowestLocation == null)
-                    lowestLocation = location;
-                else if (location < lowestLocation)
-                    lowestLocation = location;
-            }
+                    // Gaps keep their original values, and overlaps translate by a fixed offset.
+                    long start = Math.Max(cursor, mapping.Source.Start);
+                    if (cursor < start)
+                        yield return new SeedRange(cursor, start);
 
-            return lowestLocation.Value;
-        }
+                    long end = Math.Min(range.End, mapping.Source.End);
+                    long mappedStart = checked(mapping.Destination + (start - mapping.Source.Start));
+                    yield return new SeedRange(mappedStart, checked(mappedStart + (end - start)));
 
-        private long FindLowestLocationForSeedMapPart2(long[] seedMap)
-        {
-            return 0;
-            //long? lowestLocation = null;
+                    cursor = end;
+                    if (cursor == range.End)
+                        break;
+                }
 
-            //long? lowBoundary = null; 
-            //long? upperBoundary  = null;
-
-            //for(int i = 0; i < seedMap.Length; i = i + 2)
-            //{
-            //    long _seedValue = seedMap[i];
-            //    long _seedValueMax = seedMap[i] + seedMap[i + 1];
-
-            //    long locationLow = FindLocation(_seedValue);
-            //    long locationHigh = FindLocation(_seedValueMax);
-
-
-            //    while (_seedValue <= _seedValueMax)
-            //    {
-            //        if ((lowestSeedProcessed == null) && (highestSeedProcessed == null)
-            //            || (_seedValue < lowestSeedProcessed) || _seedValue > highestSeedProcessed)
-            //        {
-            //            long soil = FindNextValue(_seedValue, seedToSoil);
-            //            long fert = FindNextValue(soil, soilToFert);
-            //            long water = FindNextValue(fert, fertToWater);
-            //            long light = FindNextValue(water, waterToLight);
-            //            long temp = FindNextValue(light, lightToTemp);
-            //            long humidity = FindNextValue(temp, tempToHumidity);
-            //            long location = FindNextValue(humidity, humidityToLocation);
-
-            //            if (lowestSeedProcessed == null)
-            //                lowestSeedProcessed = seedMap[i];
-            //            else if (_seedValue < lowestSeedProcessed)
-            //                lowestSeedProcessed = _seedValue;
-
-            //            if (highestSeedProcessed == null)
-            //                highestSeedProcessed = seedMap[i];
-            //            else if (_seedValue > highestSeedProcessed)
-            //                highestSeedProcessed = _seedValue;
-
-            //            if (lowestLocation == null)
-            //                lowestLocation = location;
-            //            else if (location < lowestLocation)
-            //                lowestLocation = location;
-            //        }
-
-            //        _seedValue += 1;
-            //    }
-            //}
-
-            //return lowestLocation.Value;
-        }
-
-        private long FindLocation(long seed)
-        {
-            long soil = FindNextValue(seed, seedToSoil);
-            long fert = FindNextValue(soil, soilToFert);
-            long water = FindNextValue(fert, fertToWater);
-            long light = FindNextValue(water, waterToLight);
-            long temp = FindNextValue(light, lightToTemp);
-            long humidity = FindNextValue(temp, tempToHumidity);
-            long location = FindNextValue(humidity, humidityToLocation);
-
-            return location;
-        }
-
-
-        private long FindNextValue(long seed, List<long[]> map)
-        {
-            var range = map.FirstOrDefault(x => x[1] <= seed && seed <= (x[1] + x[2]));
-
-            if (range == null)
-                return seed;
-            else
-            {
-                long difference = range[1] - range[0];
-
-                return (seed - difference);
+                if (cursor < range.End)
+                    yield return new SeedRange(cursor, range.End);
             }
         }
     }

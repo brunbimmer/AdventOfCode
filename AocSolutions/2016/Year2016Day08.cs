@@ -10,6 +10,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using AdventFileIO;
 using Common;
+using CommonAlgorithms;
 
 namespace AdventOfCode
 {
@@ -53,7 +54,7 @@ namespace AdventOfCode
 
             string[] instructions = FileIOHelper.getInstance().ReadDataAsLines(file);
 
-            _SW.Start();                       
+            _SW.Restart();
 
             ParseDisplayInstructions(instructions);
 
@@ -74,12 +75,14 @@ namespace AdventOfCode
                 }
                 display.AppendLine();
             }
-                
-
-
+            string image = display.ToString();
+            string[] rows = Enumerable.Range(0, map.GetLength(0)).Select(row =>
+                new string(Enumerable.Range(0, map.GetLength(1)).Select(column => map[row, column]).ToArray())).ToArray();
+            bool decoded = PixelFont.AdventOfCode.TryDecode(rows, out string code);
             _SW.Stop();
 
-            output.WritePart(2, display.ToString(), trackTime ? _SW.Elapsed : null, "Display code");
+            output.WritePart(2, decoded ? code : image, trackTime ? _SW.Elapsed : null, decoded ? "Display Code" : "Display Pixel Grid");
+            if (decoded) output.WriteDiagnostic(image);
 
             //Console.WriteLine("Part 2: {0}, Execution Time: {1}", result2, StopwatchUtil.getInstance().GetTimestamp(_SW));
 

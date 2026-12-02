@@ -52,7 +52,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, result, trackTime ? _SW.Elapsed : null, "Total Load");
+            output.WritePart(1, result, trackTime ? _SW.Elapsed : null, "North Load After One North Tilt");
 
 
             _SW.Restart();
@@ -61,7 +61,7 @@ namespace AdventOfCode
             result = SolvePart2(values);
             _SW.Stop();
 
-            output.WritePart(2, result, trackTime ? _SW.Elapsed : null, "Total Load");
+            output.WritePart(2, result, trackTime ? _SW.Elapsed : null, "North Load After One Billion Cycles");
 
 
         }

@@ -50,7 +50,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, maxElfSum, trackTime ? _SW.Elapsed : null, "Total calories carried by an elf");
+            output.WritePart(1, maxElfSum, trackTime ? _SW.Elapsed : null, "Most Calories Carried by One Elf");
 
             
             _SW.Restart();
@@ -61,7 +61,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, topThreeElfSum, trackTime ? _SW.Elapsed : null, "Total calories carried by three elves");
+            output.WritePart(2, topThreeElfSum, trackTime ? _SW.Elapsed : null, "Total Calories of the Top Three Elves");
 
 
 

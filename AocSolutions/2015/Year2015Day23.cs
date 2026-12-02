@@ -53,7 +53,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, registers["b"], trackTime ? _SW.Elapsed : null, "value of Register B");
+            output.WritePart(1, registers["b"], trackTime ? _SW.Elapsed : null, "Final Register B with A Starting at 0");
 
             _SW.Restart();
 
@@ -63,7 +63,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, registers["b"], trackTime ? _SW.Elapsed : null, "value of Register B");
+            output.WritePart(2, registers["b"], trackTime ? _SW.Elapsed : null, "Final Register B with A Starting at 1");
         }
 
         private void ProcessInstructionsPart1(string[] instructions)

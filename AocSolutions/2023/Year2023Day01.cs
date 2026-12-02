@@ -53,7 +53,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, sum, trackTime ? _SW.Elapsed : null, "Calibration Value of input");
+            output.WritePart(1, sum, trackTime ? _SW.Elapsed : null, "Calibration Sum Using Digits");
 
             
             _SW.Restart();
@@ -62,7 +62,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, trueSum, trackTime ? _SW.Elapsed : null, "True calibration value");
+            output.WritePart(2, trueSum, trackTime ? _SW.Elapsed : null, "Calibration Sum Including Spelled-Out Digits");
 
 
 

@@ -49,7 +49,7 @@ namespace AdventOfCode
 
 
 
-            output.WritePart(1, distanceX * distanceY, trackTime ? _SW.Elapsed : null, string.Format("Final Horizontal Position ({0}) * Final Depth ({1})", distanceX, distanceY, distanceX * distanceY));
+            output.WritePart(1, distanceX * distanceY, trackTime ? _SW.Elapsed : null, "Horizontal Position × Depth");
 
 
             _SW.Restart();
@@ -57,7 +57,7 @@ namespace AdventOfCode
             (distanceX, distanceY) = Part2(directions);
             _SW.Stop();
 
-            output.WritePart(2, distanceX * distanceY, trackTime ? _SW.Elapsed : null, string.Format("Final Horizontal Position ({0}) * Final Depth ({1})", distanceX, distanceY, distanceX * distanceY));
+            output.WritePart(2, distanceX * distanceY, trackTime ? _SW.Elapsed : null, "Horizontal Position × Depth with Aim");
 
 
 

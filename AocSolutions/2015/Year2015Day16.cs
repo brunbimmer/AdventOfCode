@@ -284,8 +284,8 @@ namespace AdventOfCode
                         
             _SW.Stop();
 
-            output.WritePart(1, perfectSuePart1, trackTime ? _SW.Elapsed : null, "Matched up Sue");
-            output.WritePart(2, perfectSuePart2, trackTime ? _SW.Elapsed : null, "Matched up Sue");
+            output.WritePart(1, perfectSuePart1, trackTime ? _SW.Elapsed : null, "Aunt Sue Number by Exact Match");
+            output.WritePart(2, perfectSuePart2, trackTime ? _SW.Elapsed : null, "Aunt Sue Number Under Range Rules");
             
             _SW.Stop();
 

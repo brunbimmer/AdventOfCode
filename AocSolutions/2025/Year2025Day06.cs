@@ -53,7 +53,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, grandTotal, trackTime ? _SW.Elapsed : null, "Grand Total");
+            output.WritePart(1, grandTotal, trackTime ? _SW.Elapsed : null, "Worksheet Total Using Row-Wise Numbers");
 
 
             _SW.Restart();
@@ -63,7 +63,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, grandTotalPart2, trackTime ? _SW.Elapsed : null, "Grand Total (Right-to-Left)");
+            output.WritePart(2, grandTotalPart2, trackTime ? _SW.Elapsed : null, "Worksheet Total Using Right-to-Left Columns");
 
         }
 

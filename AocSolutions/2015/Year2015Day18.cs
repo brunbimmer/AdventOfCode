@@ -50,7 +50,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, activeLights, trackTime ? _SW.Elapsed : null, "Num of Active Lights after 100 steps");
+            output.WritePart(1, activeLights, trackTime ? _SW.Elapsed : null, "Lights On After 100 Steps");
 
             _SW.Restart();
 
@@ -67,7 +67,7 @@ namespace AdventOfCode
                      
             _SW.Stop();
 
-            output.WritePart(2, activeLights, trackTime ? _SW.Elapsed : null, "Num of Active Lights after 100 steps");
+            output.WritePart(2, activeLights, trackTime ? _SW.Elapsed : null, "Lights On After 100 Steps with Stuck Corners");
 
 
         }

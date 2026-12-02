@@ -57,7 +57,7 @@ namespace AdventOfCode
             long winCombo = CalculateWaysToWin(races);
             
             _SW.Stop();
-            output.WritePart(1, winCombo, trackTime ? _SW.Elapsed : null, "WinCombinations");
+            output.WritePart(1, winCombo, trackTime ? _SW.Elapsed : null, "Product of Winning Hold-Time Counts");
 
 
             _SW.Reset();
@@ -80,7 +80,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, winCombo, trackTime ? _SW.Elapsed : null, "Lowest Location");
+            output.WritePart(2, winCombo, trackTime ? _SW.Elapsed : null, "Winning Hold Times for the Combined Race");
 
 
             _SW.Reset();

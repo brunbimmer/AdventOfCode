@@ -54,7 +54,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, totalScore, trackTime ? _SW.Elapsed : null, "Total Score for all rounds");
+            output.WritePart(1, totalScore, trackTime ? _SW.Elapsed : null, "Total Score from Chosen Shapes");
 
             _SW.Restart();
             totalScore = 0;
@@ -67,7 +67,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, totalScore, trackTime ? _SW.Elapsed : null, "Total Score after all rounds");
+            output.WritePart(2, totalScore, trackTime ? _SW.Elapsed : null, "Total Score from Required Outcomes");
 
 
         }       

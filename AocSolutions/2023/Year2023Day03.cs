@@ -69,7 +69,7 @@ namespace AdventOfCode
             _SW.Stop();
 
 
-            output.WritePart(1, total, trackTime ? _SW.Elapsed : null, "Sum of Value Part Numbers");
+            output.WritePart(1, total, trackTime ? _SW.Elapsed : null, "Sum of Engine Part Numbers");
 
 
 
@@ -85,7 +85,7 @@ namespace AdventOfCode
             }
             _SW.Stop();
 
-            output.WritePart(2, ratioTotal, trackTime ? _SW.Elapsed : null, "Sum of Gear Ratios Numbers");
+            output.WritePart(2, ratioTotal, trackTime ? _SW.Elapsed : null, "Sum of Gear Ratios");
 
         }
         

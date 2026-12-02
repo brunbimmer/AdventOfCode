@@ -39,7 +39,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, code, trackTime ? _SW.Elapsed : null, "Code at Row 2947 and Column 3029 is");
+            output.WritePart(1, code, trackTime ? _SW.Elapsed : null, "Code at Row 2947, Column 3029");
 
             _SW.Restart();
 

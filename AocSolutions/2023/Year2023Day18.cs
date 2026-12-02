@@ -50,7 +50,7 @@ namespace AdventOfCode
             long result = GetDigArea(instructionsPart1);
             _SW.Stop();
 
-            output.WritePart(1, result, trackTime ? _SW.Elapsed : null, "Volume of Lava");
+            output.WritePart(1, result, trackTime ? _SW.Elapsed : null, "Lagoon Volume from Plain Instructions");
 
 
             _SW.Restart();
@@ -59,7 +59,7 @@ namespace AdventOfCode
             long result2 = GetDigArea(instructionsPart2);
             _SW.Stop();
 
-            output.WritePart(2, result2, trackTime ? _SW.Elapsed : null, "Volume of Lava");
+            output.WritePart(2, result2, trackTime ? _SW.Elapsed : null, "Lagoon Volume from Hex Instructions");
 
 
         }

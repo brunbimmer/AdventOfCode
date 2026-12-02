@@ -36,14 +36,14 @@ namespace AdventOfCode
             int min = FindFirstHouse(presents, 10, int.MaxValue);
             _SW.Stop();
 
-            output.WritePart(1, min, trackTime ? _SW.Elapsed : null, "Smallest House #");
+            output.WritePart(1, min, trackTime ? _SW.Elapsed : null, "First House Meeting the Present Target");
 
             _SW.Restart();
 
             int min2 = FindFirstHouse(presents, 11, 50);
             _SW.Stop();
 
-            output.WritePart(2, min2, trackTime ? _SW.Elapsed : null, "Smallest House #");
+            output.WritePart(2, min2, trackTime ? _SW.Elapsed : null, "First House with 50-Visit Elf Limit");
         }
 
         private int FindFirstHouse(int target, int presentsPerElf, int maxVisits)

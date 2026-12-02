@@ -50,7 +50,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, sum, trackTime ? _SW.Elapsed : null, "Number after summarizing all the notes");
+            output.WritePart(1, sum, trackTime ? _SW.Elapsed : null, "Total Reflection Score");
 
 
             _SW.Restart();
@@ -59,7 +59,7 @@ namespace AdventOfCode
             sum = SolvePart2(input);
             _SW.Stop();
 
-            output.WritePart(2, sum, trackTime ? _SW.Elapsed : null, "New line of reflection summation");
+            output.WritePart(2, sum, trackTime ? _SW.Elapsed : null, "Total Reflection Score After Fixing Smudges");
 
 
         }

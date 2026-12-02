@@ -46,7 +46,7 @@ namespace AdventOfCode
 
             int length = Solve(input);
 
-            output.WritePart(1, length, trackTime ? _SW.Elapsed : null, "Length of longest path");
+            output.WritePart(1, length, trackTime ? _SW.Elapsed : null, "Distance to Farthest Tile on the Loop");
 
 
             _SW.Stop();

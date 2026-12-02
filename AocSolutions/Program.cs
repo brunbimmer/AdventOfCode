@@ -85,8 +85,8 @@ namespace PuzzleMain
 
             ExpectedAnswers expectedAnswers = ExpectedAnswers.Load();
             const string rowFormat = "{0,4}  {1,3}  {2,4}  {3,-36}  {4,-32}  {5,-32}  {6,-8}  {7,9}  {8}";
-            Console.WriteLine(rowFormat, "Year", "Day", "Part", "Description", "Computed", "Expected", "Check", "Run (s)", "Run status");
-            Console.WriteLine(new string('=', 154));
+            string yearSeparator = new string('=', 154);
+            string daySeparator = new string('-', yearSeparator.Length);
             var details = new List<string>();
             var checks = new Dictionary<string, int>
             {
@@ -98,8 +98,18 @@ namespace PuzzleMain
             bool showProgress = !Console.IsOutputRedirected && !Console.IsErrorRedirected;
             int failed = 0;
             int noAnswers = 0;
-            foreach (var solution in solutions)
+            for (int index = 0; index < solutions.Count; index++)
             {
+                var solution = solutions[index];
+                if (index == 0 || solution.Key.Year != solutions[index - 1].Key.Year)
+                {
+                    Console.WriteLine();
+                    Console.WriteLine();
+                    Console.WriteLine(yearSeparator);
+                    Console.WriteLine(rowFormat, "Year", "Day", "Part", "Description", "Computed", "Expected", "Check", "Run (s)", "Run status");
+                    Console.WriteLine(yearSeparator);
+                }
+
                 string progress = $"Running {solution.Key.Year} day {solution.Key.Day:00}...";
                 if (showProgress)
                     Console.Error.Write(progress);
@@ -137,20 +147,28 @@ namespace PuzzleMain
                     string check = ExpectedAnswers.Reconcile(result?.Answer, expected);
                     checks[check]++;
                     string[] description = WrapDescription(result?.Description, 36).ToArray();
-                    Console.WriteLine(rowFormat, solution.Key.Year, solution.Key.Day.ToString("00"), part,
-                        description[0],
-                        GetAnswerCell(result?.Answer, part, solution.Key, details),
-                        GetAnswerCell(expected, part, solution.Key, details, true),
-                        check, part == 1 ? elapsed : "", part == 1 ? status : "");
-                    foreach (string line in description.Skip(1))
-                        Console.WriteLine(rowFormat, "", "", "", line, "", "", "", "", "");
+                    string[] computedLines = WrapAnswer(GetAnswerCell(result?.Answer, part, solution.Key, details), 32).ToArray();
+                    string[] expectedLines = WrapAnswer(GetAnswerCell(expected, part, solution.Key, details, true), 32).ToArray();
+                    int lines = Math.Max(description.Length, Math.Max(computedLines.Length, expectedLines.Length));
+                    for (int line = 0; line < lines; line++)
+                        Console.WriteLine(rowFormat,
+                            line == 0 ? solution.Key.Year.ToString() : "",
+                            line == 0 ? solution.Key.Day.ToString("00") : "",
+                            line == 0 ? part.ToString() : "",
+                            line < description.Length ? description[line] : "",
+                            line < computedLines.Length ? computedLines[line] : "",
+                            line < expectedLines.Length ? expectedLines[line] : "",
+                            line == 0 ? check : "",
+                            line == 0 && part == 1 ? elapsed : "",
+                            line == 0 && part == 1 ? status : "");
                 }
 
                 if (error != null)
                     details.Add($"{solution.Key.Year} day {solution.Key.Day:00} error\n{error}");
                 if (output.Diagnostics.Count > 0)
                     details.Add($"{solution.Key.Year} day {solution.Key.Day:00} diagnostics\n{string.Join(Environment.NewLine, output.Diagnostics)}");
-                Console.WriteLine(new string('-', 154));
+                bool lastDayOfYear = index == solutions.Count - 1 || solution.Key.Year != solutions[index + 1].Key.Year;
+                Console.WriteLine(lastDayOfYear ? yearSeparator : daySeparator);
             }
 
             Console.WriteLine($"\nRan {solutions.Count} puzzles. Completed {solutions.Count - failed - noAnswers}. No answers {noAnswers}. Errors {failed}.");
@@ -186,13 +204,32 @@ namespace PuzzleMain
             }
         }
 
+        private static IEnumerable<string> WrapAnswer(string answer, int width)
+        {
+            if (width < 1) throw new ArgumentOutOfRangeException(nameof(width));
+            int start = 0;
+            while (answer.Length - start > width)
+            {
+                int length = width;
+                for (int i = start + width - 1; i >= start; i--)
+                    if (answer[i] == ',' || char.IsWhiteSpace(answer[i]))
+                    {
+                        length = i - start + 1;
+                        break;
+                    }
+                yield return answer.Substring(start, length);
+                start += length;
+            }
+            yield return answer[start..];
+        }
+
         private static string GetAnswerCell(string answer, int part, AdventOfCodeAttribute puzzle, List<string> details, bool expected = false)
         {
             if (answer == null)
                 return expected ? "(unknown)" : "(unreported)";
             if (answer.Length == 0)
                 return "(empty)";
-            if (answer.Length <= 32 && answer.IndexOfAny(new[] { '\r', '\n', '\t', '|' }) < 0)
+            if (answer.IndexOfAny(new[] { '\r', '\n', '\t', '|' }) < 0)
                 return answer;
 
             string reference = $"[{puzzle.Year}-{puzzle.Day:00} {(expected ? "expected" : "part")} {part}]";

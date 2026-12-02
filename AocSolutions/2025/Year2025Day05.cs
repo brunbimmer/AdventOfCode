@@ -56,7 +56,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, freshCount, trackTime ? _SW.Elapsed : null, "Fresh Ingredient IDs");
+            output.WritePart(1, freshCount, trackTime ? _SW.Elapsed : null, "Available IDs That Are Fresh");
 
 
             _SW.Restart();
@@ -66,7 +66,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, uniqueFreshIngredients, trackTime ? _SW.Elapsed : null, "Total Unique Fresh Ingredients");
+            output.WritePart(2, uniqueFreshIngredients, trackTime ? _SW.Elapsed : null, "Distinct IDs in All Fresh Ranges");
 
         }
 

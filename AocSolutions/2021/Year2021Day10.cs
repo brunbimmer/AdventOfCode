@@ -50,7 +50,7 @@ namespace AdventOfCode
              (corruptedList, score) = GetSolution1(input.ToList());                       
             _SW.Stop();
 
-            output.WritePart(1, score, trackTime ? _SW.Elapsed : null, "Total Syntax Score");
+            output.WritePart(1, score, trackTime ? _SW.Elapsed : null, "Total Syntax Error Score");
 
 
             _SW.Restart();
@@ -61,7 +61,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(2, midPointScore, trackTime ? _SW.Elapsed : null, "Total MidPoint Score");
+            output.WritePart(2, midPointScore, trackTime ? _SW.Elapsed : null, "Median Completion Score");
 
 
 

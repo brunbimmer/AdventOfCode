@@ -1,71 +1,43 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
-using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+using BigInteger = System.Numerics.BigInteger;
 using AdventFileIO;
 using Common;
-using LINQPad.Extensibility.DataContext;
+using CommonAlgorithms;
 
 namespace AdventOfCode
 {
     [AdventOfCode(Year = 2024, Day = 19)]
-    public class Year2024Day19: IAdventOfCode
+    public class Year2024Day19 : IAdventOfCode
     {
-        private int _Year;
-        private int _Day;
-        private string _OverrideFile;
-
-        public Stopwatch _SW { get; set; }
-
-        public Year2024Day19()
-        {
-            //Get Attributes
-            AdventOfCodeAttribute ca = (AdventOfCodeAttribute)Attribute.GetCustomAttribute(GetType(), typeof(AdventOfCodeAttribute));
-
-            _Year = ca.Year;
-            _Day = ca.Day;
-            _OverrideFile = ca.OverrideTestFile;
-
-            _SW = new Stopwatch();
-        }
-
+        public Stopwatch _SW { get; set; } = new Stopwatch();
         public void GetSolution(string path, bool trackTime = false, IPuzzleOutput output = null)
         {
             output ??= new ConsolePuzzleOutput(trackTime);
-
-            //Build BasePath and retrieve input. 
- 
-            string file = FileIOHelper.getInstance().InitFileInput(_Year, _Day, _OverrideFile ?? path);
-
-            string[] lines = FileIOHelper.getInstance().ReadDataAsLines(file);
-
-
-
-            _SW.Start();
-
-            long part1 = 0;
-
-            _SW.Stop();
-
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "");
-
-            
+            var attribute = (AdventOfCodeAttribute)Attribute.GetCustomAttribute(GetType(), typeof(AdventOfCodeAttribute));
+            string file = FileIOHelper.getInstance().InitFileInput(2024, 19, attribute.OverrideTestFile ?? path);
+            string[] input = File.ReadAllLines(file);
+            void Report(int part, object answer, string description)
+            {
+                _SW.Stop();
+                output.WritePart(part, answer, trackTime ? _SW.Elapsed : null, description);
+                if (part == 1) _SW.Restart();
+            }
             _SW.Restart();
-
-            long part2 = 0;
-
-            _SW.Stop();
-
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "");
-
-
-
+            try
+            {
+                var trie = new PatternTrie(input[0].Split(',', StringSplitOptions.TrimEntries));
+                var counts = input.Skip(1).Where(s => !string.IsNullOrWhiteSpace(s)).Select(trie.CountCompositions).ToArray();
+                Report(1, counts.Count(n => n > 0), "Designs that can be made from available towels");
+                Report(2, counts.Aggregate(BigInteger.Zero, (sum, n) => sum + n), "Total ways to arrange the requested designs");
+            }
+            finally { _SW.Stop(); }
         }
+
     }
 }

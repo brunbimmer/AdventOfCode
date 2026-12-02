@@ -38,14 +38,14 @@ namespace AdventOfCode
             int occupied = Part1(layout);
             _SW.Stop();
 
-            output.WritePart(1, occupied, trackTime ? _SW.Elapsed : null, "Occupied seats after stabilization");
+            output.WritePart(1, occupied, trackTime ? _SW.Elapsed : null, "Stable Occupancy Using Adjacent Seats");
 
 
             _SW.Restart();
             occupied = Part2(layout);
             _SW.Stop();
 
-            output.WritePart(2, occupied, trackTime ? _SW.Elapsed : null, "Occupied seats after stabilization");
+            output.WritePart(2, occupied, trackTime ? _SW.Elapsed : null, "Stable Occupancy Using Visible Seats");
 
         }
 

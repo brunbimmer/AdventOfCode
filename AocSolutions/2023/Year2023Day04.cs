@@ -65,8 +65,8 @@ namespace AdventOfCode
             _SW.Stop();
 
 
-            output.WritePart(1, total, trackTime ? _SW.Elapsed : null, "Scratch Card Value");
-            output.WritePart(2, scratchCardList.Sum(), trackTime ? _SW.Elapsed : null, "Number of scratch cards won");
+            output.WritePart(1, total, trackTime ? _SW.Elapsed : null, "Total Scratchcard Points");
+            output.WritePart(2, scratchCardList.Sum(), trackTime ? _SW.Elapsed : null, "Total Scratchcards Including Copies");
 
         }
 

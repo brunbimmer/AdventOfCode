@@ -58,7 +58,7 @@ namespace AdventOfCode
 
             long totalWinings = PlayPoker(input, true);
 
-            output.WritePart(1, totalWinings, trackTime ? _SW.Elapsed : null, "Total Winnings");
+            output.WritePart(1, totalWinings, trackTime ? _SW.Elapsed : null, "Total Winnings Under Standard Rules");
 
 
 
@@ -71,7 +71,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, totalWinings, trackTime ? _SW.Elapsed : null, "Total Winnings");
+            output.WritePart(2, totalWinings, trackTime ? _SW.Elapsed : null, "Total Winnings with Jokers Wild");
 
         }
 

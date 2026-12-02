@@ -70,7 +70,7 @@ namespace AdventOfCode
             
             _SW.Stop();
 
-            output.WritePart(1, code, trackTime ? _SW.Elapsed : null, "Bathroom Code");
+            output.WritePart(1, code, trackTime ? _SW.Elapsed : null, "Code on the Square Keypad");
 
             _SW.Restart();
 
@@ -78,7 +78,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, realCode, trackTime ? _SW.Elapsed : null, "Real Bathroom Code");
+            output.WritePart(2, realCode, trackTime ? _SW.Elapsed : null, "Code on the Diamond Keypad");
 
 
         }

@@ -53,8 +53,8 @@ namespace AdventOfCode
             (long left_sum, long right_sum)  = FindSolution(input);
             _SW.Stop();
 
-            output.WritePart(1, right_sum, trackTime ? _SW.Elapsed : null, "Sum of Right element sequences");
-            output.WritePart(2, left_sum, trackTime ? _SW.Elapsed : null, "Sum of Left element sequences");
+            output.WritePart(1, right_sum, trackTime ? _SW.Elapsed : null, "Sum of Extrapolated Next Values");
+            output.WritePart(2, left_sum, trackTime ? _SW.Elapsed : null, "Sum of Extrapolated Previous Values");
 
         }
 

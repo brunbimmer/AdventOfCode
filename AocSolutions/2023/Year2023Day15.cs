@@ -55,7 +55,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, result, trackTime ? _SW.Elapsed : null, "Total Load");
+            output.WritePart(1, result, trackTime ? _SW.Elapsed : null, "Sum of Initialization Step Hashes");
 
 
             _SW.Restart();
@@ -64,7 +64,7 @@ namespace AdventOfCode
             result = SolvePart2(parts);
             _SW.Stop();
 
-            output.WritePart(2, result, trackTime ? _SW.Elapsed : null, "Total Load");
+            output.WritePart(2, result, trackTime ? _SW.Elapsed : null, "Total Lens Focusing Power");
 
 
         }

@@ -63,7 +63,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Sum of correctly-ordered updates");
+            output.WritePart(1, part1, trackTime ? _SW.Elapsed : null, "Sum of Middle Pages in Valid Updates");
 
             
             _SW.Restart();
@@ -72,7 +72,7 @@ namespace AdventOfCode
 
             _SW.Stop();
 
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Sum of Correct Pages");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Sum of Middle Pages in Reordered Updates");
 
 
 

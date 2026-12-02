@@ -51,7 +51,7 @@ namespace AdventOfCode
 
 
 
-            output.WritePart(1, fish, trackTime ? _SW.Elapsed : null, "Number of Fish after 50 days");
+            output.WritePart(1, fish, trackTime ? _SW.Elapsed : null, "Lanternfish After 80 Days");
 
 
             _SW.Restart();
@@ -59,7 +59,7 @@ namespace AdventOfCode
             long fish2 = CountFish(fishInput, 256);           
             _SW.Stop();
 
-            output.WritePart(2, fish2, trackTime ? _SW.Elapsed : null, "Number of Fish after 256 days");
+            output.WritePart(2, fish2, trackTime ? _SW.Elapsed : null, "Lanternfish After 256 Days");
 
 
 

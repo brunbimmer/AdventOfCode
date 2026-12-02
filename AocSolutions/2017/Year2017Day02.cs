@@ -42,7 +42,7 @@ namespace AdventOfCode
             _SW.Restart();
             long part2 = SolvePart2(lines);
             _SW.Stop();
-            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Sum of the Evenly Divisible Values");
+            output.WritePart(2, part2, trackTime ? _SW.Elapsed : null, "Sum of Evenly Divisible Quotients");
         }
 
         // Part 1: checksum = sum over rows of (max - min)

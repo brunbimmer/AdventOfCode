@@ -42,14 +42,14 @@ namespace AdventOfCode
             int validPassports = Part1(lines);
             _SW.Stop();
 
-            output.WritePart(1, validPassports, trackTime ? _SW.Elapsed : null, "Number of valid passports");
+            output.WritePart(1, validPassports, trackTime ? _SW.Elapsed : null, "Passports with All Required Fields");
 
 
             _SW.Restart();
             validPassports = Part2(lines);
             _SW.Stop();
 
-            output.WritePart(2, validPassports, trackTime ? _SW.Elapsed : null, "Number of valid passports");
+            output.WritePart(2, validPassports, trackTime ? _SW.Elapsed : null, "Passports with Valid Required Fields");
 
         }
 
