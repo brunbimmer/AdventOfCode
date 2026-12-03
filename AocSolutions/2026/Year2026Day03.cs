@@ -38,6 +38,8 @@ namespace AdventOfCode
             output.WritePart(2, part2, trackTime ? stopwatch.Elapsed : null, "Squares at any angle");
         }
 
+        // Part 1 uses each same-row tree pair as a possible top edge. Check for
+        // trees directly below both ends, at a depth equal to the edge length.
         private static long CountAlignedSquares(string[] forest, List<(int X, int Y)> trees)
         {
             long count = 0;
@@ -57,6 +59,9 @@ namespace AdventOfCode
             return count;
         }
 
+        // Part 2 adds tilted squares to the Part 1 count. Each tilted square has
+        // one down-right edge from its topmost corner. Rotate that edge by 90 degrees
+        // and add the resulting offset to both endpoints to find the other corners.
         private static long CountTiltedSquares(string[] forest, List<(int X, int Y)> trees)
         {
             long count = 0;
@@ -68,8 +73,6 @@ namespace AdventOfCode
                     var (nextX, nextY) = trees[second];
                     int dx = nextX - x;
                     int dy = nextY - y;
-                    // From the topmost corner, take the down-right edge and rotate it
-                    // by 90 degrees to get the offset to the other two corners.
                     if (dx > 0 && dy > 0 &&
                         HasTree(forest, x - dy, y + dx) && HasTree(forest, nextX - dy, nextY + dx))
                     {
